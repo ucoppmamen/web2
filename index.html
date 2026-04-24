@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Stand HERE Alone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#" class="logo">StandHereAlone</a>
+        <div class="nav-links">
+            <a href="#keahlian">Keahlian</a>
+            <a href="#proyek">Proyek</a>
+            <a href="#kontak">Kontak</a>
+        </div>
+    </nav>
+
+    <div class="container animate-fade">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Halo, Saya <br><span></span>Stand Here Alone</h1>
+                <p>Stand Here Alone (SHA) adalah grup musik beraliran Pop Punk dan Melodic Punk asal Bandung, Indonesia. </p>
+                <a href="#kontak" class="btn">Mari Berdiskusi</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://i.scdn.co/image/ab67616d00001e02e3f73acdc43fd25a5e8270fa" alt="Foto Profil">
+            </div>
+        </section>
+
+        <h2 id="keahlian" class="section-title">Keahlian Teknis</h2>
+        <div class="skills-container">
+            <span class="skill-badge"><i class="devicon-html5-plain" style="color: #e34f26; margin-right: 5px;"></i> HTML5</span>
+            <span class="skill-badge"><i class="devicon-css3-plain" style="color: #1572b6; margin-right: 5px;"></i> CSS3</span>
+            <span class="skill-badge"><i class="devicon-javascript-plain" style="color: #f7df1e; margin-right: 5px;"></i> JavaScript Dasar</span>
+            <span class="skill-badge"><i class="devicon-github-original" style="margin-right: 5px;"></i> Git & GitHub</span>
+            <span class="skill-badge"><i class="devicon-figma-plain" style="color: #F24E1E; margin-right: 5px;"></i> UI/UX Design</span>
+        </div>
+
+        <div class="section-alternate">
+            <h2 id="proyek" class="section-title" style="margin-top: 0;">LATAR DAN LAGU PILIHAN</h2>
+            
+            <div class="portfolio-grid" id="daftar-proyek">
+                </div>
+        </div>
+
+        <h2 id="kontak" class="section-title">Hubungi Saya</h2>
+        <div class="contact-links">
+            <a href="mailto:email.siswa@gmail.com">Email</a>
+            <a href="https://github.com/namasiswa" target="_blank">GitHub</a>
+             <a href="https://instagram.com/standherealone" target="_blank">instagram</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Yusuf Kurniawan</p>
+    </footer>
+
+    <script src="data.js"></script>
+
+    <script>
+        const bagianProyek = document.getElementById('daftar-proyek');
+        let htmlCard = '';
+
+        for (const [id, data] of Object.entries(databaseProyek)) {
+            
+            let deskripsiSingkat = data.latar.substring(0, 90) + "...";
+
+            htmlCard += `
+                <div class="card">
+                    <img src="${data.gambar}" alt="${data.judul}">
+                    <div class="card-content">
+                        <h3>${data.judul}</h3>
+                        <p>${deskripsiSingkat}</p>
+                        <a href="detail.html?id=${id}" class="btn btn-outline" style="text-align: center; display: block; margin-top: 15px;">Lihat Detail</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        bagianProyek.innerHTML = htmlCard;
+    </script>
+
+</body>
+</html>
